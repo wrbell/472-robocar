@@ -22,7 +22,7 @@
 #define reflect ("AGH")
 
 
-volatile bool impactState = LOW; // bumper mechanical interrupt for impact
+volatile byte impactState = LOW; // bumper mechanical interrupt for impact
 
 /*
   PINS IN USE!
@@ -76,8 +76,8 @@ void loop() { // RUNS 4-EVER
   
 
   // rectangle
-  int straight_time = 900;
-  int turn_time = 1000; // really close to 90deg turn 
+  int straight_time = 100; // 900ms
+  int turn_time = 100; // really close to 90deg turn  (1000ms)
   
   // pot ingestion
   int potValue = analogRead(wiperPOT);
@@ -88,7 +88,18 @@ void loop() { // RUNS 4-EVER
   int potValScale = map(potValue, 0, 1023, 0, 100);
   int left_wheel_speed = 255 * (potValScale/100); // 255 * the % that the pot is turned
   throttle = throttle * (potValScale/100);
-  
+
+  // spit out scaled wiper value   
+  Serial.print("We have a pot scale of ");
+  Serial.print(potValScale);
+  Serial.println("");
+
+  // spit out whether pressed
+  Serial.print("We have an impact state of ");
+  Serial.print(impactState);
+  Serial.println("");
+
+
   // line 1
   // forward 1
   right_wheel_throttled(LOW, HIGH, throttle); // asking for half of right wheel input (128 / 255) ~= 2!
@@ -141,11 +152,9 @@ void loop() { // RUNS 4-EVER
 // mechanical
 void bumper_check() 
 {
-  if (impactState) {
-    impactState = LOW;
+    impactState != impactState;
     deadstop();
   }
-  return true;
 }
 
 void deadstop() 
